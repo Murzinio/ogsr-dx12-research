@@ -19,7 +19,7 @@ h2{font-size:21px;letter-spacing:-.03em;margin:0}
 .hero{display:grid;grid-template-columns:auto 1fr 1.65fr;gap:24px;padding:26px;align-items:center;
 background:radial-gradient(ellipse at left top,#153235,transparent 70%),#101b27}
 .ring{display:grid;place-items:center;width:134px;aspect-ratio:1;border-radius:50%;
-background:conic-gradient(var(--mint) 62%,#293d48 0)}
+background:conic-gradient(var(--mint) 66%,#293d48 0)}
 .ring strong{display:grid;place-items:center;background:#12242c;border-radius:50%;width:86%;aspect-ratio:1;font-size:36px;letter-spacing:-.06em}
 .score{font-size:26px;font-weight:650;letter-spacing:-.04em}
 p{margin:5px 0 0;font-size:15px}
@@ -68,10 +68,10 @@ ul{padding-left:50px;padding-right:14px}
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_RESEARCH_PLAN.md">Research plan ↗</a></nav>
 <h1>R5 (DX12) research progress</h1>
 <section class="hero">
-<div class="ring"><strong>62%</strong></div>
-<div><div class="tag">Overall</div><div class="score">20 of 32</div>Required milestones
-<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/8e14ed2e6ed1140f9c26752cb952a8c72a17449a/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">200 research commits</a></p></div>
-<div class="next"><strong class="tag">Next up · Phase 4</strong><p>Freeze the main and PiP candidate lists and compare GPU selection with a CPU visibility reference. Qualify shadow casters before measuring the combined workload.</p></div>
+<div class="ring"><strong>66%</strong></div>
+<div><div class="tag">Overall</div><div class="score">21 of 32</div>Required milestones
+<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/84349433b51d6293d80fb04b3db61d35bb7ac354/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">205 research commits</a></p></div>
+<div class="next"><strong class="tag">Next up · Phase 4</strong><p>Compare D3D11 compute culling with the frozen CPU masks. Preserve the PiP near-plane exception and all fallbacks.</p></div>
 </section>
 <div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
 <section class="phases"><details class="complete">
@@ -99,11 +99,11 @@ ul{padding-left:50px;padding-right:14px}
           <span class="bars"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></span><span class="count">4/4</span>
           <em>100%</em></summary>
           <p>Compare selected DX12 draws with the DX11 reference, including the main lighting resolve, scope view and data carried between frames. Deferred shadow replay and a complete frame remain open.</p><ul><li class="done"><span>✓</span>Replay real opaque and shadow or light passes. <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_3.md#validation-results">Tested scope</a> covers one static leaf and the main lighting resolve.</li><li class="done"><span>✓</span>Add PiP, target reuse, combine and temporal output. <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_3.md#ordered-pip-and-connected-output">Tested scope</a> covers consecutive draws, direct tonemap to lens and moving velocity.</li><li class="done"><span>✓</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_3.md#phase-3-review-and-decision">Validate intermediate images, draw coverage and resource lifetime</a> for the tested profile.</li><li class="done"><span>✓</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_3.md#memory-and-pipeline-creation-report">Report memory stability and cold and warm pipeline costs</a>. First-use measurements retain the driver cache.</li></ul></details>
-<details class="waiting" open>
+<details class="started" open>
           <summary><b>4</b><strong>GPU-driven rendering</strong>
-          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
-          <em>0%</em></summary>
-          <p>Test whether the GPU can select visible objects and issue draws more efficiently while preserving geometry and shadows in every view. The results determine which path goes into R5. If GPU-driven rendering is slower, Phase 4B still goes ahead with the Phase 3 path.</p><ul><li class="todo"><span>○</span>Freeze the candidate list and CPU visibility reference.</li><li class="todo"><span>○</span>Validate D3D11 compute culling.</li><li class="todo"><span>○</span>Validate D3D12 indirect draws against the same reference.</li><li class="todo"><span>○</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_RESEARCH_PLAN.md#4-test-the-gpu-driven-design">Compare density limits and quality across all views</a>.</li></ul></details>
+          <span class="bars"><i class="filled"></i><i></i><i></i><i></i></span><span class="count">1/4</span>
+          <em>25%</em></summary>
+          <p>Test whether the GPU can select visible objects and issue draws more efficiently while preserving geometry and shadows in every view. The results determine which path goes into R5. If GPU-driven rendering is slower, Phase 4B still goes ahead with the Phase 3 path.</p><ul><li class="done"><span>✓</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_4.md#frozen-opaque-candidates">Freeze the candidate list and CPU visibility reference</a>.</li><li class="todo"><span>○</span>Validate D3D11 compute culling.</li><li class="todo"><span>○</span>Validate D3D12 indirect draws against the same reference.</li><li class="todo"><span>○</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_RESEARCH_PLAN.md#4-test-the-gpu-driven-design">Compare density limits and quality across all views</a>.</li></ul></details>
 <details class="waiting">
           <summary><b>4B</b><strong>First runnable build</strong>
           <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
@@ -115,11 +115,11 @@ ul{padding-left:50px;padding-right:14px}
           <em>0%</em></summary>
           <p>Compare R5 with R4 across workloads and hardware, then estimate the work needed for full game coverage, mod compatibility and upscalers. The results guide the decision on whether to expand the one-scene build into a production renderer.</p><ul><li class="todo"><span>○</span>Run warmed, order-balanced workloads with noise controls.</li><li class="todo"><span>○</span>Check representative hardware and document gaps.</li><li class="todo"><span>○</span>Independently review equivalence, timing and variance.</li><li class="todo"><span>○</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_RESEARCH_PLAN.md#5-decide-whether-to-fund-production">Record the funding decision and migration estimate</a>.</li></ul></details></section>
 <p>All 32 milestones count equally, including the first runnable build in Phase 4B. Percentages measure research coverage, not time remaining.</p>
-<section class="proof"><h2>Validation</h2><p>D3D11 and D3D12 replayed 22 visible draws and detected each omission. The lens passed with the precision overlay. The original shader still exceeds the colour limit. The first runnable game build is due in <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_RESEARCH_PLAN.md#4b-first-runnable-build">Phase 4B</a>.</p>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_3.md#visibility-and-omission-controls">Coverage tests</a> <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_3.md#lens-path-at-zoom-release">Lens results</a> <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_CHECKPOINT.md#phase-3-image-validation">Checkpoint</a>
+<section class="proof"><h2>Validation</h2><p>Two CPU methods agreed on all 3,986 visibility tests across three game launches. The broad PiP frustum included 374–377 extra objects per launch. The first runnable R5 game remains mandatory in Phase 4B.</p>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_4.md#results">Visibility results</a> <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/decisions/0017-visibility.md">Capture contract</a> <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_CHECKPOINT.md#phase-4-opaque-visibility">Checkpoint</a>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_CHECKPOINT.md">Latest checkpoint</a>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_CHECKPOINT.md">Checkpoint history</a></section>
 <footer><span>Dashboard by GPT-6.3 Astra · Tracker by GPT-6.1 Terra and GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/8e14ed2e6ed1140f9c26752cb952a8c72a17449a">8e14ed2e6</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/84349433b51d6293d80fb04b3db61d35bb7ac354">84349433b</a></footer>
 </main></body></html>

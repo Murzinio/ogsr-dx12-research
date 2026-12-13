@@ -31,11 +31,13 @@ p{margin:5px 0 0;font-size:15px}
 .next .tag{color:var(--sky)}
 .row{margin:26px 0 12px}
 .row p{margin:0;font-size:13px}
+.hdr{--key:56px}
+.hdr summary b{white-space:nowrap}
 details+details{border-top:1px solid var(--line)}
 details{--ink:var(--dim)}
 .complete{--ink:var(--mint)}
 .started{--ink:var(--sky)}
-summary{display:grid;align-items:center;grid-template-columns:38px 1.3fr 1fr 36px 48px 14px;gap:16px;padding:15px 22px;cursor:pointer}
+summary{display:grid;align-items:center;grid-template-columns:var(--key,38px) 1.3fr 1fr 36px 48px 14px;gap:16px;padding:15px 22px;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 summary:hover,details[open]{background:#ffffff05}
 summary::after{content:'+';color:var(--dim);font-size:18px;text-align:center}
@@ -57,17 +59,17 @@ footer{padding-top:22px;font-size:12px}
 .hero{grid-template-columns:auto 1fr;gap:16px;padding:20px}
 .next{grid-column:1/-1;border:0;border-top:1px solid var(--line);padding:14px 0 0}
 .ring{width:105px}.ring strong{font-size:29px}
-summary{gap:10px;padding:14px;grid-template-columns:34px 1.5fr 1fr 30px 44px 12px}
+summary{gap:10px;padding:14px;grid-template-columns:var(--key,34px) 1.5fr 1fr 30px 44px 12px}
 details p{margin-left:54px}ul{padding-left:75px}}
 @media(max-width:580px){
-summary{grid-template-columns:34px 1fr auto auto 12px;gap:8px;font-size:14px}
+summary{grid-template-columns:var(--key,34px) 1fr auto auto 12px;gap:8px;font-size:14px}
 .bars{grid-row:2;grid-column:2/5}i{height:5px}
 details p{margin:0 14px 12px;font-size:14px}
 ul{padding-left:50px;padding-right:14px}
 .ring{width:88px}.ring strong{font-size:24px}.score{font-size:21px}
 .tag{font-size:11px}.hero,.proof{padding:16px}main{padding-top:16px}}
 </style></head>
-<body><main data-revision="58535af7ec6297d775d7d4d260b9d0c53535209b" data-sequence="303">
+<body><main data-revision="e541f246729d125540f33cd846289eae4edf3b4b" data-sequence="305">
 <div id="native">
 <nav><strong>OGSR / Renderer</strong>
 <a class="switch" href="#research">Research tracker ↗</a><span>Updated 13 December 2026</span><span class="poll"></span>
@@ -76,7 +78,7 @@ ul{padding-left:50px;padding-right:14px}
 <section class="hero">
 <div class="ring" style="--progress:67%"><strong>67%</strong></div>
 <div><div class="tag">N0–N8 · Delivery</div><div class="score">24 of 36</div>Level checks
-<p>N9–N10 · 0 of 8 follow-up checks<br><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/58535af7ec6297d775d7d4d260b9d0c53535209b/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">303 branch commits</a></p></div>
+<p>N9–N10 · 0 of 8 follow-up checks<br><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/e541f246729d125540f33cd846289eae4edf3b4b/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">305 branch commits</a></p></div>
 <div class="next"><strong class="tag">Next up · Phase N6</strong><p>Work has started on rigid object identity and motion history. No N6 milestone has been credited yet.</p></div>
 </section>
 <div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
@@ -136,13 +138,25 @@ ul{padding-left:50px;padding-right:14px}
           <em>0%</em></summary>
           <p>Use the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n10">production criteria</a> to recommend expansion, deferral or a stop.</p><ul><li class="todo"><span>○</span>Assess two equivalent CPU-limited workloads or a separately budgeted capacity or feature case.</li><li class="todo"><span>○</span>Report median and tail frame times, latency, memory, cold starts and warm runs.</li><li class="todo"><span>○</span>Review adapter coverage, compatibility, remaining cost, maintenance ownership and rollback.</li><li class="todo"><span>○</span>Record the decision, evidence, uncertainty and conditions for revisiting it. Keep release approval separate.</li></ul></details></section>
 <p>N3, N5 and N7 are partial previews. N8 requires a complete playable level. The ring counts only verified level checks. Density and rollout are separate.</p>
+<div class="row"><h2>Post-parity HDR</h2><p>0 of 8 milestones · Tracked separately</p></div>
+<section class="phases hdr"><details data-phase="native-HDR-1" class="waiting">
+          <summary><b>HDR-1</b><strong>Native HDR output</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#hdr-1">Acceptance criteria</a> · Independent review qualifies an opt-in test path only.</p><ul><li class="todo"><span>○</span>M1 · Display detection, HDR10/scRGB negotiation and SDR fallback.</li><li class="todo"><span>○</span>M2 · Scene-linear colour, exposure, tone and gamut mapping.</li><li class="todo"><span>○</span>M3 · HUD, menus, transparency and PiP composition.</li><li class="todo"><span>○</span>M4 · Calibration, settings, test patterns and persistence.</li></ul></details>
+<details data-phase="native-HDR-2" class="waiting">
+          <summary><b>HDR-2</b><strong>Compatibility and qualification</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#hdr-2">Acceptance criteria</a> · Independent review is required before releasing each supported mode.</p><ul><li class="todo"><span>○</span>M1 · DLSS, FSR and supported Frame Generation integrations.</li><li class="todo"><span>○</span>M2 · Temporal stability, bloom, weather and exposure transitions.</li><li class="todo"><span>○</span>M3 · Monitor switching, device recreation and SDR regression.</li><li class="todo"><span>○</span>M4 · Hardware validation, performance, memory and final acceptance.</li></ul></details></section>
+<p>Planned after gameplay and SDR visual parity. HDR work requires separate owner approval.</p>
 <section class="proof"><h2>Validation</h2><p>N5 passed independent Neon Medium review. The static preview matched the reduced R4 control, reloaded and survived window changes. Dynamic gameplay and strict debug qualification remain open.</p>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_CHECKPOINT.md">Checkpoint</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#phase-reviews">Phase reviews</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#delivery-contract">Delivery contract</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/HANDOFF.md">Research handoff</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-13-n0-inputs.json">R4 reference</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-13-n0-route.json">Route</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#planning-ranges">Planning ranges</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N0_CORDON.md#repeatability-at-b8377d682">Repeatability</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N0_CORDON.md#pass-and-service-inventory">Inventory</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N1_RESOURCES.md#startup-results">N1 startup</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N1_RESOURCES.md#memory-results">Memory</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N1_RESOURCES.md#pipeline-results">Pipelines</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N1_RESOURCES.md#resize-and-shutdown">Lifetime</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_CHECKPOINT.md#13-december-2026--n1-phase-review">N1 review</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/NATIVE_ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N2_GEOMETRY.md#loader-results">N2 geometry</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N2_GEOMETRY.md#native-draw-results">Native draws</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N2_GEOMETRY.md#matched-r4-comparison">Matched R4 comparison</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N2_GEOMETRY.md#submission-fault-controls">Fault controls</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_CHECKPOINT.md#13-december-2026--n2-phase-review">N2 review</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N3_LIVE_CAMERA.md#live-camera-results">N3 camera</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N3_LIVE_CAMERA.md#visibility-results">Visibility</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N3_LIVE_CAMERA.md#ordered-draw-and-image-comparison">Ordered draws</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N3_LIVE_CAMERA.md#direct-output-with-import-disabled">Direct output</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_CHECKPOINT.md#13-december-2026--n3-phase-review">N3 review</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N4_MATERIALS.md#texture-upload-results">N4 textures</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N4_MATERIALS.md#surface-results">N4 surfaces</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N4_MATERIALS.md#foliage-results">N4 foliage</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N4_MATERIALS.md#atmosphere-results">N4 atmosphere</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_CHECKPOINT.md#13-december-2026--n4-phase-review">N4 review</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N5_WALKABLE.md#walk-results">N5 walk</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N5_WALKABLE.md#reload-results">N5 reload</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N5_WALKABLE.md#window-results">N5 window</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N5_WALKABLE.md#reproduce-the-preview">N5 preview</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_CHECKPOINT.md#13-december-2026--n5-phase-review">N5 review</a>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PROGRESS.md">Checklist</a>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_NATIVE_PROGRESS.md">Tracker history</a></section>
 <footer><span>Native tracker and dashboard by GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/58535af7ec6297d775d7d4d260b9d0c53535209b">58535af7e</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/e541f246729d125540f33cd846289eae4edf3b4b">e541f2467</a></footer>
 </div>
 <div id="research">
 <nav><strong>OGSR / Renderer</strong>
@@ -152,7 +166,7 @@ ul{padding-left:50px;padding-right:14px}
 <section class="hero">
 <div class="ring" style="--progress:97%"><strong>97%</strong></div>
 <div><div class="tag">Overall</div><div class="score">31 of 32</div>Research milestones
-<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/58535af7ec6297d775d7d4d260b9d0c53535209b/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">303 branch commits</a></p></div>
+<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/e541f246729d125540f33cd846289eae4edf3b4b/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">305 branch commits</a></p></div>
 <div class="next"><strong class="tag">Next up</strong><p>Keep R4 as default. Native OGSR level rendering remains unimplemented. See the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/HANDOFF.md">handoff</a>.</p></div>
 </section>
 <div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
@@ -197,13 +211,14 @@ ul{padding-left:50px;padding-right:14px}
           <em>100%</em></summary>
           <p>Compare R5 with R4 across workloads and hardware, then estimate the work needed for full game coverage, mod compatibility and upscalers. The results guide the decision on whether to expand the one-scene build into a production renderer.</p><ul><li class="done"><span>✓</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_5.md#stationary-gameplay">Run warmed comparisons with varied order and noise controls</a>. One save, four measured segments.</li><li class="done"><span>✓</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_5.md#hardware-matrix">Check available hardware and document gaps</a>. RTX 3090 tested. Discrete Radeon and older adapters unverified.</li><li class="done"><span>✓</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_5.md#independent-review">Independently review equivalence, timing and variance</a>.</li><li class="done"><span>✓</span><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_5.md#production-decision">Defer production funding and retain R4</a>. <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PRODUCTION_ESTIMATE.md">Migration estimate</a>.</li></ul></details></section>
 <p>All 32 research milestones count equally. Phase 4B covers the procedural yard demo. The percentage does not measure native game port completion.</p>
+
 <section class="proof"><h2>Validation</h2><p>Phase 5 concluded with production deferred. The procedural yard missed the R4 p95 ceiling. Gameplay through D3D11On12 was slower in every measured segment. Native gameplay performance is unknown. The all-view density comparison remains open.</p>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_5.md#production-decision">Decision</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_4B.md#runnable-scene">Run the yard</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/RETROSPECTIVE.md">Retrospective</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PRODUCTION_ESTIMATE.md">Estimate</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_CHECKPOINT.md#phase-5-production-decision">Checkpoint</a>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_CHECKPOINT.md">Latest checkpoint</a>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_CHECKPOINT.md">Checkpoint history</a></section>
 <footer><span>Dashboard by GPT-6.3 Astra · Tracker by GPT-6.1 Terra and GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/58535af7ec6297d775d7d4d260b9d0c53535209b">58535af7e</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/e541f246729d125540f33cd846289eae4edf3b4b">e541f2467</a></footer>
 </div>
 
 </main>

@@ -67,10 +67,10 @@ ul{padding-left:50px;padding-right:14px}
 .ring{width:88px}.ring strong{font-size:24px}.score{font-size:21px}
 .tag{font-size:11px}.hero,.proof{padding:16px}main{padding-top:16px}}
 </style></head>
-<body><main data-revision="b526d6a223a3a617102d6fe42276d580e3091bcb">
+<body><main data-revision="826d5430ada6ed36aaa4c1f49dfbf588395ac084" data-sequence="280">
 <div id="native">
 <nav><strong>OGSR / Renderer</strong>
-<a class="switch" href="#research">Research tracker ↗</a><span>Updated 13 December 2026</span>
+<a class="switch" href="#research">Research tracker ↗</a><span>Updated 13 December 2026</span><span class="poll"></span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md">Level plan ↗</a></nav>
 <h1>Native DX12 · Cordon</h1>
 <section class="hero">
@@ -142,17 +142,17 @@ ul{padding-left:50px;padding-right:14px}
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_NATIVE_PROGRESS.md">Tracker history</a></section>
 <footer><span>Native tracker and dashboard by GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/b526d6a223a3a617102d6fe42276d580e3091bcb">b526d6a22</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/826d5430ada6ed36aaa4c1f49dfbf588395ac084">826d5430a</a></footer>
 </div>
 <div id="research">
 <nav><strong>OGSR / Renderer</strong>
-<a class="switch" href="#native">Native level tracker ↗</a><span>Updated 13 December 2026</span>
+<a class="switch" href="#native">Native level tracker ↗</a><span>Updated 13 December 2026</span><span class="poll"></span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_RESEARCH_PLAN.md">Research plan ↗</a></nav>
 <h1>R5 (DX12) research progress</h1>
 <section class="hero">
 <div class="ring" style="--progress:97%"><strong>97%</strong></div>
 <div><div class="tag">Overall</div><div class="score">31 of 32</div>Research milestones
-<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/b526d6a223a3a617102d6fe42276d580e3091bcb/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">279 branch commits</a></p></div>
+<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/826d5430ada6ed36aaa4c1f49dfbf588395ac084/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">280 branch commits</a></p></div>
 <div class="next"><strong class="tag">Next up</strong><p>Keep R4 as default. Native OGSR level rendering remains unimplemented. See the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/HANDOFF.md">handoff</a>.</p></div>
 </section>
 <div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
@@ -203,7 +203,7 @@ ul{padding-left:50px;padding-right:14px}
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_CHECKPOINT.md">Checkpoint history</a></section>
 <footer><span>Dashboard by GPT-6.3 Astra · Tracker by GPT-6.1 Terra and GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/b526d6a223a3a617102d6fe42276d580e3091bcb">b526d6a22</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/826d5430ada6ed36aaa4c1f49dfbf588395ac084">826d5430a</a></footer>
 </div>
 
 </main>
@@ -213,22 +213,43 @@ if (location.protocol === "https:" || location.protocol === "http:") {
   const interval = 10000;
   let checking = false;
 
+  function statusText(text) {
+    for (const label of main.querySelectorAll(".poll")) label.textContent = text;
+  }
+
+  async function readDashboard(url) {
+    url.searchParams.set("interval", Math.floor(Date.now() / interval));
+    const response = await fetch(url, {cache: "no-store", signal: AbortSignal.timeout(4500)});
+    if (!response.ok) throw new Error("Dashboard HTTP " + response.status);
+    const page = new DOMParser().parseFromString(await response.text(), "text/html");
+    const next = page.querySelector("main[data-revision][data-sequence]");
+    if (!next?.querySelector("#native footer") || !next.querySelector("#research footer")) {
+      throw new Error("Incomplete dashboard");
+    }
+    return next;
+  }
+
   async function refresh() {
-    if (document.hidden || checking) return;
+    if (checking) return;
     checking = true;
     try {
-      // Share a fresh Pages cache entry across visitors each interval.
-      const url = new URL(location.pathname, location.origin);
-      url.searchParams.set("interval", Math.floor(Date.now() / interval));
-      const response = await fetch(url, {signal: AbortSignal.timeout(15000)});
-      if (!response.ok) return;
-      const page = new DOMParser().parseFromString(await response.text(), "text/html");
-      const next = page.querySelector("main[data-revision]");
-      if (!next || next.dataset.revision === main.dataset.revision) return;
+      // The publisher commits index.html before Pages finishes building.
+      let next;
+      let source = "GitHub";
+      try {
+        next = await readDashboard(new URL("https://raw.githubusercontent.com/Murzinio/ogsr-dx12-research/main/index.html"));
+      } catch {
+        source = "Pages";
+        next = await readDashboard(new URL(location.pathname, location.origin));
+      }
+      const checked = source + " checked " + new Date().toLocaleTimeString();
+      // Pages can lag behind the last successful GitHub check.
+      if (Number(next.dataset.sequence) <= Number(main.dataset.sequence)) {
+        statusText(checked);
+        return;
+      }
 
-      const views = ["native", "research"].map(id => next.querySelector("#" + id));
-      if (views.some(view => !view?.querySelector("footer"))) return;
-
+      const views = [next.querySelector("#native"), next.querySelector("#research")];
       const phases = new Map(Array.from(main.querySelectorAll("details"),
         row => [row.dataset.phase, row.open]));
       const focused = document.activeElement.closest("details")?.dataset.phase;
@@ -240,16 +261,20 @@ if (location.protocol === "https:" || location.protocol === "http:") {
         document.getElementById(view.id).replaceChildren(...view.children);
       }
       main.dataset.revision = next.dataset.revision;
+      main.dataset.sequence = next.dataset.sequence;
+      statusText(checked);
       if (focused) main.querySelector('[data-phase="' + focused + '"] summary')?.focus({preventScroll:true});
     } catch (error) {
+      statusText("Check failed · retrying");
       console.warn("Dashboard refresh failed. Retrying on the next check.", error);
     } finally {
       checking = false;
     }
   }
 
+  refresh();
   setInterval(refresh, interval);
-  document.addEventListener("visibilitychange", refresh);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 }
 </script>
 </body></html>

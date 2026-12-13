@@ -1,11 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R5 (DX12) research · OGSR</title>
+<title>R5 (DX12) · Native Cordon and research · OGSR</title>
 <style>
 :root{color-scheme:dark;--line:#293846;--dim:#a6b8c9;--mint:#68ebbe;--sky:#86cbff}
 *{box-sizing:border-box}
 body{margin:0;background:#0a1018;color:#eff6fc;font:16px/1.5 system-ui,sans-serif}
+#native{display:none}
+#native:target{display:block}
+#native:target ~ #research{display:none}
+.switch{font-weight:700;color:var(--sky)}
 main{width:min(980px,94%);margin:auto;padding:28px 0}
 a{color:var(--sky);text-underline-offset:3px}
 nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -19,7 +23,7 @@ h2{font-size:21px;letter-spacing:-.03em;margin:0}
 .hero{display:grid;grid-template-columns:auto 1fr 1.65fr;gap:24px;padding:26px;align-items:center;
 background:radial-gradient(ellipse at left top,#153235,transparent 70%),#101b27}
 .ring{display:grid;place-items:center;width:134px;aspect-ratio:1;border-radius:50%;
-background:conic-gradient(var(--mint) 97%,#293d48 0)}
+background:conic-gradient(var(--mint) var(--progress),#293d48 0)}
 .ring strong{display:grid;place-items:center;background:#12242c;border-radius:50%;width:86%;aspect-ratio:1;font-size:36px;letter-spacing:-.06em}
 .score{font-size:26px;font-weight:650;letter-spacing:-.04em}
 p{margin:5px 0 0;font-size:15px}
@@ -53,10 +57,10 @@ footer{padding-top:22px;font-size:12px}
 .hero{grid-template-columns:auto 1fr;gap:16px;padding:20px}
 .next{grid-column:1/-1;border:0;border-top:1px solid var(--line);padding:14px 0 0}
 .ring{width:105px}.ring strong{font-size:29px}
-summary{gap:10px;padding:14px;grid-template-columns:30px 1.5fr 1fr 30px 44px 12px}
+summary{gap:10px;padding:14px;grid-template-columns:34px 1.5fr 1fr 30px 44px 12px}
 details p{margin-left:54px}ul{padding-left:75px}}
 @media(max-width:580px){
-summary{grid-template-columns:28px 1fr auto auto 12px;gap:8px;font-size:14px}
+summary{grid-template-columns:34px 1fr auto auto 12px;gap:8px;font-size:14px}
 .bars{grid-row:2;grid-column:2/5}i{height:5px}
 details p{margin:0 14px 12px;font-size:14px}
 ul{padding-left:50px;padding-right:14px}
@@ -64,13 +68,91 @@ ul{padding-left:50px;padding-right:14px}
 .tag{font-size:11px}.hero,.proof{padding:16px}main{padding-top:16px}}
 </style></head>
 <body><main>
-<nav><strong>OGSR / Renderer</strong><span>Updated 13 December 2026</span>
+<div id="native">
+<nav><strong>OGSR / Renderer</strong>
+<a class="switch" href="#research">Research tracker ↗</a><span>Updated 13 December 2026</span>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md">Level plan ↗</a></nav>
+<h1>Native DX12 · Cordon</h1>
+<section class="hero">
+<div class="ring" style="--progress:0%"><strong>0%</strong></div>
+<div><div class="tag">N0–N8 · Delivery</div><div class="score">0 of 36</div>Level checks
+<p>N9–N10 · 0 of 8 follow-up checks</p></div>
+<div class="next"><strong class="tag">Next up · Phase N0</strong><p>Pin the Cordon save, route and settings. Repeat the run on R4 to establish how much the images and camera vary.</p></div>
+</section>
+<div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
+<section class="phases"><details class="waiting" open>
+          <summary><b>N0</b><strong>R4 reference</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Establish the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n0">Cordon reference</a> and measure how much two runs of the same build differ.</p><ul><li class="todo"><span>○</span>Pin the GA save, profile, shaders, content, build, driver and adapter by revision or digest.</li><li class="todo"><span>○</span>Record a repeatable route with a stationary view, walking, a doorway, camera turns and PiP transitions.</li><li class="todo"><span>○</span>Repeat R4 runs and freeze tolerances for camera poses, colour, depth, motion and history.</li><li class="todo"><span>○</span>Publish the pass inventory, draw order, caster and fallback counts, required features and exclusions.</li></ul></details>
+<details class="waiting">
+          <summary><b>N1</b><strong>Native resources</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Give the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n1">native path</a> explicit control of GPU memory and frame lifetime.</p><ul><li class="todo"><span>○</span>Select the native path at startup and verify distinct markers for R4, compatibility and native runs.</li><li class="todo"><span>○</span>Upload persistent buffers and textures. Bound and retire temporary storage and descriptors by fence.</li><li class="todo"><span>○</span>Validate shader bindings, pipeline cache keys, state transitions and per-frame constants.</li><li class="todo"><span>○</span>Exercise stale handles, exhaustion, resize and shutdown with work in flight under the debug layer.</li></ul></details>
+<details class="waiting">
+          <summary><b>N2</b><strong>Level geometry</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Prove that <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n2">real level data</a> reaches a native indexed draw. This is a partial scene.</p><ul><li class="todo"><span>○</span>Load Cordon through the engine and preserve vertex layouts, index ranges, alternate meshes and LODs.</li><li class="todo"><span>○</span>Bind the live camera and material IDs, then draw the first opaque family into native colour and depth.</li><li class="todo"><span>○</span>Compare geometry IDs, colour and depth against the matching R4 diagnostic pass.</li><li class="todo"><span>○</span>Detect a deliberately omitted draw and a wrong transform. Report remaining geometry gaps.</li></ul></details>
+<details class="waiting">
+          <summary><b>N3</b><strong>Live camera</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Move through the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n3">live scene</a> with the actual actor and normal engine loop.</p><ul><li class="todo"><span>○</span>Drive native draws from simulation, input and the live actor camera.</li><li class="todo"><span>○</span>Preserve sector traversal, portal clipping, occlusion, LOD selection and worker synchronization.</li><li class="todo"><span>○</span>Reconcile the ordered visible draw list with R4 through a turn and a sector transition.</li><li class="todo"><span>○</span>Demonstrate moving geometry with the R4 scene import disabled. Archive the partial result.</li></ul></details>
+<details class="waiting">
+          <summary><b>N4</b><strong>Materials and sky</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Make <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n4">Cordon recognizable</a> from its terrain, landmarks and vegetation.</p><ul><li class="todo"><span>○</span>Upload decoded DDS textures with correct formats, colour space, mips and sampling.</li><li class="todo"><span>○</span>Render terrain layers, buildings and static props with the selected level materials.</li><li class="todo"><span>○</span>Validate foliage instances, cutouts and LOD transitions against R4.</li><li class="todo"><span>○</span>Add sky, sun and fog. Report diagnostic material coverage and missing effects.</li></ul></details>
+<details class="waiting">
+          <summary><b>N5</b><strong>Walkable preview</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Validate the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n5">static world</a> during movement, reload and window changes. This preview remains partial.</p><ul><li class="todo"><span>○</span>Walk the outdoor and indoor route with collision. Check landmarks and visibility against R4.</li><li class="todo"><span>○</span>Repeat level unload and save reload without stale handles or growing resource use.</li><li class="todo"><span>○</span>Pass resize, minimize, restore and clean exit with retired frames and no debug errors.</li><li class="todo"><span>○</span>Publish a reproducible preview, coverage gaps, rollback steps and revised estimate.</li></ul></details>
+<details class="waiting">
+          <summary><b>N6</b><strong>Actors and HUD</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Restore <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n6">moving objects and interaction</a> on the same route.</p><ul><li class="todo"><span>○</span>Submit dynamic rigid meshes with stable object identity and motion history.</li><li class="todo"><span>○</span>Render animated NPCs and verify bone transforms, occlusion, spawn and despawn.</li><li class="todo"><span>○</span>Exercise first-person animation and an interaction with responsive input.</li><li class="todo"><span>○</span>Draw the HUD, text and menus natively with correct ordering and scaling.</li></ul></details>
+<details class="waiting">
+          <summary><b>N7</b><strong>Lighting and effects</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Restore <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n7">world passes</a> and verify shadows independently of camera visibility.</p><ul><li class="todo"><span>○</span>Validate G-buffer outputs, lighting resolve, local lights, sky and weather.</li><li class="todo"><span>○</span>Compare every sun cascade including off-screen, alternate and alpha-tested casters.</li><li class="todo"><span>○</span>Detect omitted casters and incorrect shadow transforms in the depth comparisons.</li><li class="todo"><span>○</span>Verify decals, particles and sorted transparency. Reconcile remaining profile gaps.</li></ul></details>
+<details class="waiting">
+          <summary><b>N8</b><strong>First native level</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Accept <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n8">one playable Cordon level</a> only after the entire agreed profile renders on D3D12.</p><ul><li class="todo"><span>○</span>Verify independent main and PiP targets, histories, motion, lens composition, TAA and post effects.</li><li class="todo"><span>○</span>Verify that launch through shutdown uses no 11On12 device or imported R4 image. Account for every required draw as native.</li><li class="todo"><span>○</span>Pass the paired route and manual play, desktop Alt+Tab, resize, reload, exit and separate R4 recovery.</li><li class="todo"><span>○</span>Publish the runnable build identity, instructions, comparison evidence, coverage report and limitations.</li></ul></details>
+<details class="waiting">
+          <summary><b>N9</b><strong>Density comparison</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>After N8, reopen the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n9">remaining research experiment</a> with additional distinct objects.</p><ul><li class="todo"><span>○</span>Pin a density sweep and a second workload with matched quality and camera motion.</li><li class="todo"><span>○</span>Reconcile both views, all casters, histories and fallbacks before timing.</li><li class="todo"><span>○</span>Compare ordered R4 and R5, compute culling and counted indirect draws in clean paired runs.</li><li class="todo"><span>○</span>Report p95 limits, repeat variation and inconclusive results. Link accepted evidence to <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/PHASE_4.md#independent-review">Phase 4</a>.</li></ul></details>
+<details class="waiting">
+          <summary><b>N10</b><strong>Rollout decision</strong>
+          <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
+          <em>0%</em></summary>
+          <p>Use the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n10">production criteria</a> to recommend expansion, deferral or a stop.</p><ul><li class="todo"><span>○</span>Assess two equivalent CPU-limited workloads or a separately budgeted capacity or feature case.</li><li class="todo"><span>○</span>Report median and tail frame times, latency, memory, cold starts and warm runs.</li><li class="todo"><span>○</span>Review adapter coverage, compatibility, remaining cost, maintenance ownership and rollback.</li><li class="todo"><span>○</span>Record the decision, evidence, uncertainty and conditions for revisiting it. Keep release approval separate.</li></ul></details></section>
+<p>N3, N5 and N7 are partial previews. N8 requires a complete playable level. The ring counts only verified level checks. Density and rollout are separate.</p>
+<section class="proof"><h2>Validation</h2><p>Planning only. The rail yard uses generated geometry. Existing gameplay still runs through D3D11On12. Native level verification has yet to start. R4 remains the default.</p>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#delivery-contract">Delivery contract</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/HANDOFF.md">Research handoff</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-13-game-inputs.json">Candidate inputs</a> · <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#planning-ranges">Planning ranges</a>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PROGRESS.md">Checklist</a>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_NATIVE_PROGRESS.md">Tracker history</a></section>
+<footer><span>Native tracker and dashboard by GPT-6.3 Astra (Codex)</span>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/20bf821d9d45907cc0fcfa1d90f929e2feb0c4e1">20bf821d9</a></footer>
+</div>
+<div id="research">
+<nav><strong>OGSR / Renderer</strong>
+<a class="switch" href="#native">Native level tracker ↗</a><span>Updated 13 December 2026</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_RESEARCH_PLAN.md">Research plan ↗</a></nav>
 <h1>R5 (DX12) research progress</h1>
 <section class="hero">
-<div class="ring"><strong>97%</strong></div>
+<div class="ring" style="--progress:97%"><strong>97%</strong></div>
 <div><div class="tag">Overall</div><div class="score">31 of 32</div>Research milestones
-<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/9a6fdee16d9b8b7eb0eec07c781581af7ee624ab/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">264 research commits</a></p></div>
+<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/20bf821d9d45907cc0fcfa1d90f929e2feb0c4e1/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">265 branch commits</a></p></div>
 <div class="next"><strong class="tag">Next up</strong><p>Keep R4 as default. Native OGSR level rendering remains unimplemented. See the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/HANDOFF.md">handoff</a>.</p></div>
 </section>
 <div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
@@ -121,5 +203,7 @@ ul{padding-left:50px;padding-right:14px}
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_CHECKPOINT.md">Checkpoint history</a></section>
 <footer><span>Dashboard by GPT-6.3 Astra · Tracker by GPT-6.1 Terra and GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/9a6fdee16d9b8b7eb0eec07c781581af7ee624ab">9a6fdee16</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/20bf821d9d45907cc0fcfa1d90f929e2feb0c4e1">20bf821d9</a></footer>
+</div>
+
 </main></body></html>

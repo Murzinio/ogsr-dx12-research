@@ -67,7 +67,7 @@ ul{padding-left:50px;padding-right:14px}
 .ring{width:88px}.ring strong{font-size:24px}.score{font-size:21px}
 .tag{font-size:11px}.hero,.proof{padding:16px}main{padding-top:16px}}
 </style></head>
-<body><main data-revision="6cf41b26a8440e07bc79c9b0d0c4788d310cdb6a">
+<body><main data-revision="1aec4ae2a6499017bcb779ec0d40b3559446ee00">
 <div id="native">
 <nav><strong>OGSR / Renderer</strong>
 <a class="switch" href="#research">Research tracker ↗</a><span>Updated 13 December 2026</span>
@@ -142,7 +142,7 @@ ul{padding-left:50px;padding-right:14px}
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_NATIVE_PROGRESS.md">Tracker history</a></section>
 <footer><span>Native tracker and dashboard by GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/6cf41b26a8440e07bc79c9b0d0c4788d310cdb6a">6cf41b26a</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/1aec4ae2a6499017bcb779ec0d40b3559446ee00">1aec4ae2a</a></footer>
 </div>
 <div id="research">
 <nav><strong>OGSR / Renderer</strong>
@@ -152,7 +152,7 @@ ul{padding-left:50px;padding-right:14px}
 <section class="hero">
 <div class="ring" style="--progress:97%"><strong>97%</strong></div>
 <div><div class="tag">Overall</div><div class="score">31 of 32</div>Research milestones
-<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/6cf41b26a8440e07bc79c9b0d0c4788d310cdb6a/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">267 branch commits</a></p></div>
+<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/1aec4ae2a6499017bcb779ec0d40b3559446ee00/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">268 branch commits</a></p></div>
 <div class="next"><strong class="tag">Next up</strong><p>Keep R4 as default. Native OGSR level rendering remains unimplemented. See the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/HANDOFF.md">handoff</a>.</p></div>
 </section>
 <div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
@@ -203,23 +203,23 @@ ul{padding-left:50px;padding-right:14px}
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_CHECKPOINT.md">Checkpoint history</a></section>
 <footer><span>Dashboard by GPT-6.3 Astra · Tracker by GPT-6.1 Terra and GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/6cf41b26a8440e07bc79c9b0d0c4788d310cdb6a">6cf41b26a</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/1aec4ae2a6499017bcb779ec0d40b3559446ee00">1aec4ae2a</a></footer>
 </div>
 
 </main>
 <script>
 if (location.protocol === "https:" || location.protocol === "http:") {
   const main = document.querySelector("main");
-  const interval = 60000;
+  const interval = 30000;
   let checking = false;
 
   async function refresh() {
     if (document.hidden || checking) return;
     checking = true;
     try {
-      // Share a fresh Pages cache entry across visitors each minute.
+      // Share a fresh Pages cache entry across visitors each interval.
       const url = new URL(location.pathname, location.origin);
-      url.searchParams.set("minute", Math.floor(Date.now() / interval));
+      url.searchParams.set("interval", Math.floor(Date.now() / interval));
       const response = await fetch(url, {signal: AbortSignal.timeout(15000)});
       if (!response.ok) return;
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
@@ -242,7 +242,7 @@ if (location.protocol === "https:" || location.protocol === "http:") {
       main.dataset.revision = next.dataset.revision;
       if (focused) main.querySelector('[data-phase="' + focused + '"] summary')?.focus({preventScroll:true});
     } catch (error) {
-      console.warn("Dashboard refresh failed. Retrying next minute.", error);
+      console.warn("Dashboard refresh failed. Retrying in 30 seconds.", error);
     } finally {
       checking = false;
     }

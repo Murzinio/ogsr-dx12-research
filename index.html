@@ -69,7 +69,7 @@ ul{padding-left:50px;padding-right:14px}
 .ring{width:88px}.ring strong{font-size:24px}.score{font-size:21px}
 .tag{font-size:11px}.hero,.proof{padding:16px}main{padding-top:16px}}
 </style></head>
-<body><main data-revision="e36065a28df04a029c4200f4f8215b37c0746a3d" data-sequence="315">
+<body><main data-revision="ca8b31e55825ef00bfd9478edced6deae0b2b962" data-sequence="316">
 <div id="native">
 <nav><strong>OGSR / Renderer</strong>
 <a class="switch" href="#research">Research tracker ↗</a><span>Updated 15 December 2026</span><span class="poll"></span>
@@ -78,7 +78,7 @@ ul{padding-left:50px;padding-right:14px}
 <section class="hero">
 <div class="ring" style="--progress:86%"><strong>86%</strong></div>
 <div><div class="tag">N0–N8 · Delivery</div><div class="score">31 of 36</div>Level checks
-<p>N9–N10 · 0 of 8 follow-up checks<br><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/e36065a28df04a029c4200f4f8215b37c0746a3d/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">315 branch commits</a></p></div>
+<p>N9–N10 · 0 of 8 follow-up checks<br><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/ca8b31e55825ef00bfd9478edced6deae0b2b962/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">316 branch commits</a></p></div>
 <div class="next"><strong class="tag">Next up · Phase N7</strong><p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_CHECKPOINT.md#15-december-2026--n7-milestone-3">Shadow controls</a> complete. Paused after M3. Receiver shadowing, filtering and effects remain open. The <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n7-lighting">lighting readiness check</a> remains open.</p></div>
 </section>
 <div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
@@ -121,7 +121,7 @@ ul{padding-left:50px;padding-right:14px}
           <summary><b>N7</b><strong>Lighting and effects</strong>
           <span class="bars"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i></span><span class="count">3/4</span>
           <em>75%</em></summary>
-          <p>At `bd2070313`, 25 sampled views passed <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-14-n7-animated.json">lighting and G-buffer checks</a> on the stock and torch routes. <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N7_LIGHTING.md#final-dry-lighting-comparison">Full R4 differences</a> remain in coverage, materials and scene colour. The <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N7_LIGHTING.md#hardware-patch-controls-and-rollback">rollback repeat</a> passed after unsampled pose differences on the first run. At `e5b8c63ea`, <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N7_SHADOWS.md#m2-result">all 21 shadow maps</a> were compared with both R4 captures. The <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-14-n7-sun-models.json">native repeat</a> matched all 180 sampled files. At `b879b7411`, <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N7_SHADOWS.md#m3-result">all six deliberate faults</a> failed the depth comparison. The <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-15-n7-sun-controls.json">paired controls</a> preserved camera files and FP16 highlights. Depth differences and receiver shading remain open. <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n7-lighting">Required HDR readiness check</a>.</p><ul><li class="done"><span>✓</span>Validate G-buffer outputs, lighting resolve, local lights, sky and weather.</li><li class="done"><span>✓</span>Compare every sun cascade including off-screen, alternate and alpha-tested casters.</li><li class="done"><span>✓</span>Detect omitted casters and incorrect shadow transforms in the depth comparisons.</li><li class="todo"><span>○</span>Verify decals, particles and sorted transparency. Reconcile remaining profile gaps.</li></ul></details>
+          <p>At `bd2070313`, 25 sampled views passed <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-14-n7-animated.json">lighting and G-buffer checks</a> on the stock and torch routes. <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N7_LIGHTING.md#final-dry-lighting-comparison">Full R4 differences</a> remain in coverage, materials and scene colour. The <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N7_LIGHTING.md#hardware-patch-controls-and-rollback">rollback repeat</a> passed after unsampled pose differences on the first run. At `e5b8c63ea`, <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N7_SHADOWS.md#m2-result">all 21 shadow maps</a> were compared with both R4 captures. The <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-14-n7-sun-models.json">native repeat</a> matched all 180 sampled files. At `b879b7411`, <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/N7_SHADOWS.md#m3-result">all six deliberate faults</a> failed the depth comparison. The <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/evidence/2026-12-15-n7-sun-controls.json">paired controls</a> preserved camera files and FP16 highlights. Depth differences and receiver shading remain open. <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n7-lighting">Required HDR readiness check</a>.</p><ul><li class="done"><span>✓</span>Validate G-buffer outputs, lighting resolve, local lights, sky and weather.</li><li class="done"><span>✓</span>Compare every sun cascade including off-screen, alternate and alpha-tested casters.</li><li class="done"><span>✓</span>Detect omitted casters and incorrect shadow transforms in the depth comparisons.</li><li class="todo"><span>○</span>Verify <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/DX12_NATIVE_PLAN.md#n7-m4-player-weapon-visibility">player weapon visibility in first person</a> in the N7 preview. Verify decals, particles and sorted transparency. Reconcile remaining profile gaps.</li></ul></details>
 <details data-phase="native-N8" class="waiting">
           <summary><b>N8</b><strong>First native level</strong>
           <span class="bars"><i></i><i></i><i></i><i></i></span><span class="count">0/4</span>
@@ -156,7 +156,7 @@ ul{padding-left:50px;padding-right:14px}
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_NATIVE_PROGRESS.md">Tracker history</a></section>
 <footer><span>Native tracker and dashboard by GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/e36065a28df04a029c4200f4f8215b37c0746a3d">e36065a28</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/ca8b31e55825ef00bfd9478edced6deae0b2b962">ca8b31e55</a></footer>
 </div>
 <div id="research">
 <nav><strong>OGSR / Renderer</strong>
@@ -166,7 +166,7 @@ ul{padding-left:50px;padding-right:14px}
 <section class="hero">
 <div class="ring" style="--progress:97%"><strong>97%</strong></div>
 <div><div class="tag">Overall</div><div class="score">31 of 32</div>Research milestones
-<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/e36065a28df04a029c4200f4f8215b37c0746a3d/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">315 branch commits</a></p></div>
+<p><a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/ca8b31e55825ef00bfd9478edced6deae0b2b962/" title="First-parent commits since 9d07d8e4c. Each merge counts once.">316 branch commits</a></p></div>
 <div class="next"><strong class="tag">Next up</strong><p>Keep R4 as default. Native OGSR level rendering remains unimplemented. See the <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/HANDOFF.md">handoff</a>.</p></div>
 </section>
 <div class="row"><h2>Phases</h2><p>Expand a phase for milestones and evidence</p></div>
@@ -218,7 +218,7 @@ ul{padding-left:50px;padding-right:14px}
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commits/dx12-research/docs/DX12_CHECKPOINT.md">Checkpoint history</a></section>
 <footer><span>Dashboard by GPT-6.3 Astra · Tracker by GPT-6.1 Terra and GPT-6.3 Astra (Codex)</span>
 <a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/blob/dx12-research/docs/renderer/CONTRIBUTORS.md">Model contributions</a>
-<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/e36065a28df04a029c4200f4f8215b37c0746a3d">e36065a28</a></footer>
+<a href="https://github.com/MaartenVaanThomm/OGSR-Engine-Dlssg-Pip-scopes/commit/ca8b31e55825ef00bfd9478edced6deae0b2b962">ca8b31e55</a></footer>
 </div>
 
 </main>
